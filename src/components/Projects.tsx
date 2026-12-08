@@ -26,7 +26,7 @@ export const Projects: React.FC = () => {
               Featured Systems & Projects
             </h2>
             <p className="mt-2 text-base text-slate-600 dark:text-slate-400 max-w-3xl">
-              Concrete architectural systems built for high-concurrency evaluation, asynchronous processing, and deep learning.
+              Concrete architectural systems built for high-concurrency backend evaluation, automated scheduling, and decoupled ML microservices.
             </p>
           </div>
 

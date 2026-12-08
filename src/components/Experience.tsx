@@ -1,6 +1,6 @@
 import React from 'react';
 import { experienceData } from '../data/portfolioData';
-import { Calendar, Shield, Layers, ExternalLink } from 'lucide-react';
+import { Calendar, Shield, Layers, CheckCircle2, ExternalLink } from 'lucide-react';
 
 export const Experience: React.FC = () => {
   return (
@@ -70,43 +70,43 @@ export const Experience: React.FC = () => {
               {/* Core Engineering Responsibilities Breakdown */}
               <div className="space-y-4 mb-6">
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
-                  Key Technical Responsibilities & Systems Built
+                  Key Technical Responsibilities & Impact
                 </h4>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* Item 1 */}
-                  <div className="p-4 rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/40">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 mt-0.5">
-                        <Layers className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-sm text-slate-900 dark:text-white mb-1">
-                          ERP Modules & Custom DocTypes
-                        </div>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-justify">
-                          Designed and implemented ERP modules using Frappe Framework and ERPNext, developing custom DocTypes, workflows, reports, and business automation.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
 
-                  {/* Item 2 */}
-                  <div className="p-4 rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/40">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 mt-0.5">
-                        <Shield className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-sm text-slate-900 dark:text-white mb-1">
-                          RBAC, Validation & Background Jobs
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {(exp.highlights && exp.highlights.length > 0
+                    ? exp.highlights
+                    : exp.responsibilities.map((detail, rIdx) => ({
+                        title: `Key Contribution ${rIdx + 1}`,
+                        detail,
+                      }))
+                  ).map((item, hIdx) => {
+                    const icons = [
+                      <Layers className="w-4 h-4" key="layers" />,
+                      <Shield className="w-4 h-4" key="shield" />,
+                      <CheckCircle2 className="w-4 h-4" key="check" />,
+                    ];
+                    return (
+                      <div
+                        key={hIdx}
+                        className="p-4 rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/40"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="p-2 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0">
+                            {icons[hIdx % icons.length]}
+                          </div>
+                          <div>
+                            <div className="font-semibold text-sm text-slate-900 dark:text-white mb-1">
+                              {item.title}
+                            </div>
+                            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                              {item.detail}
+                            </p>
+                          </div>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-justify">
-                          Implemented role-based access control, server-side validation, scheduled background jobs, and document lifecycle automation across enterprise workflows.
-                        </p>
                       </div>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
               </div>
 

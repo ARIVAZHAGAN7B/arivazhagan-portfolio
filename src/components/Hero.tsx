@@ -5,7 +5,9 @@ import {
   ArrowRight, 
   Download, 
   Mail, 
-  Phone 
+  Phone,
+  MapPin,
+  Code2
 } from 'lucide-react';
 
 export const Hero: React.FC = () => {
@@ -121,6 +123,29 @@ export const Hero: React.FC = () => {
               <LinkedinIcon className="w-3.5 h-3.5" />
               <span>LinkedIn</span>
             </a>
+            {personalInfo.leetcode && (
+              <>
+                <span className="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                <a
+                  href={personalInfo.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                >
+                  <Code2 className="w-3.5 h-3.5" />
+                  <span>LeetCode</span>
+                </a>
+              </>
+            )}
+            {personalInfo.location && (
+              <>
+                <span className="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>{personalInfo.location}</span>
+                </span>
+              </>
+            )}
           </div>
         </div>
 

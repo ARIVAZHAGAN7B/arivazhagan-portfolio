@@ -15,22 +15,22 @@ export const About: React.FC = () => {
   const focusAreas = [
     {
       title: "Backend & Distributed Systems",
-      desc: "Architecting high-throughput REST APIs, concurrency validation with k6 (2K+ concurrent users), and asynchronous processing.",
+      desc: "Architecting clustered Node.js/TypeScript REST APIs, B-Tree indexing, Redis caching, and k6 load testing (~1,150 RPS).",
       icon: <Server className="w-4 h-4 text-emerald-500" />,
     },
     {
       title: "Enterprise ERP & Automation",
-      desc: "Engineering custom DocTypes, complex business workflows, scheduled background jobs, and RBAC on Frappe Framework & ERPNext.",
+      desc: "Engineering Frappe & ERPNext modules, RBAC, approval state machines, MariaDB optimization (~45% faster reports), and integration tests.",
       icon: <Database className="w-4 h-4 text-emerald-500" />,
     },
     {
       title: "Applied Machine Learning & Vision",
-      desc: "Integrating deep learning (CNNs with 90%+ accuracy) and tabular prediction (XGBoost) into end-to-end full-stack applications.",
+      desc: "Serving PyTorch CNNs (0.91 F1-score) and XGBoost crop-recommendation models via decoupled FastAPI microservices.",
       icon: <Cpu className="w-4 h-4 text-emerald-500" />,
     },
     {
-      title: "Algorithmic Problem Solving",
-      desc: "Strong core CS problem-solving proficiency with 400+ algorithmic problems solved on LeetCode across data structures.",
+      title: "DSA & Open Source",
+      desc: "400+ problems solved on LeetCode (220+ Medium, 45+ Hard, 1,680 rating) and upstream Frappe / ERPNext PR contributions.",
       icon: <Code2 className="w-4 h-4 text-emerald-500" />,
     },
   ];
@@ -57,13 +57,13 @@ export const About: React.FC = () => {
           {/* Narrative / Left Column */}
           <div className="lg:col-span-7 space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base text-justify">
             <p>
-              I am a Computer Science & Engineering undergraduate at <strong className="text-slate-900 dark:text-white font-semibold">{education.institution}</strong> (2023–2027, CGPA: 7.6/10) and currently working as a <strong className="text-slate-900 dark:text-white font-semibold">{currentExp.role}</strong> at <a href="https://aerele.in/" target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 font-semibold underline decoration-emerald-500/40 hover:decoration-emerald-500 transition-colors">{currentExp.company}</a>.
+              I am a Computer Science and Engineering undergraduate at <strong className="text-slate-900 dark:text-white font-semibold">{education.institution}</strong> ({education.duration}, {education.academicResult}) and currently working as a <strong className="text-slate-900 dark:text-white font-semibold">{currentExp.role}</strong> at <a href="https://aerele.in/" target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 font-semibold underline decoration-emerald-500/40 hover:decoration-emerald-500 transition-colors">{currentExp.company}</a>.
             </p>
             <p>
-              My work centers on building software that handles real operational stress. In enterprise applications, I build custom modules, role-based access control, server validations, and automated document lifecycle pipelines using <strong className="text-slate-900 dark:text-white font-semibold">Frappe Framework</strong> and <strong className="text-slate-900 dark:text-white font-semibold">ERPNext</strong>.
+              My work centers on building software that handles real operational stress. In enterprise applications, I build backend modules and RESTful integrations in Python and JavaScript (<strong className="text-slate-900 dark:text-white font-semibold">Frappe Framework</strong> and <strong className="text-slate-900 dark:text-white font-semibold">ERPNext</strong>) with RBAC, approval state machines, optimized MariaDB queries (~45% faster batch reports), and automated integration tests across 20+ production PRs.
             </p>
             <p>
-              Beyond ERP systems, I have engineered full-stack architectures like <strong className="text-slate-900 dark:text-white font-semibold">GM Portal</strong>, testing REST APIs under a load of 2,000+ concurrent requests using k6 and eliminating 70% of manual administrative workload via cron queues. In machine learning, I have designed dual-model systems like <strong className="text-slate-900 dark:text-white font-semibold">Corpio</strong> combining 90%+ accurate CNN vision models with XGBoost tabular analytics.
+              Beyond ERP systems, I have engineered full-stack architectures like <strong className="text-slate-900 dark:text-white font-semibold">GM Portal</strong>, cutting MySQL 8 query p95 latency from 320ms to 18ms and sustaining ~1,150 RPS under 500–2,000 VUs via k6. On <strong className="text-slate-900 dark:text-white font-semibold">Cropio</strong>, I combined real-time Socket.IO channels, Redis-cached market/weather aggregation, and a decoupled FastAPI microservice serving a PyTorch CNN (0.91 F1-score) and XGBoost model.
             </p>
             <p>
               I prioritize clean backend structure, high reliability, data integrity, and verifiable performance over unnecessary architectural complexity.
@@ -118,21 +118,21 @@ export const About: React.FC = () => {
                 <div>
                   <dt className="text-slate-500 dark:text-slate-400 text-xs">Primary Languages</dt>
                   <dd className="font-mono text-xs text-slate-800 dark:text-slate-200 mt-0.5">
-                    Python • Java • C/C++ • Javascript
+                    TypeScript • JavaScript (ES6+) • Python • SQL • Java
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400 text-xs">Enterprise & Backend Stack</dt>
+                  <dt className="text-slate-500 dark:text-slate-400 text-xs">Backend, Frontend & Data Stack</dt>
                   <dd className="font-mono text-xs text-slate-800 dark:text-slate-200 mt-0.5">
-                    Node.js • Express.js • Frappe • ERPNext • MySQL • MongoDB • Redis
+                    Node.js • Express.js • FastAPI • React.js • Frappe • ERPNext • MySQL 8 • MariaDB • MongoDB • Redis
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400 text-xs">DevOps & Cloud</dt>
+                  <dt className="text-slate-500 dark:text-slate-400 text-xs">Cloud, DevOps & Testing</dt>
                   <dd className="font-mono text-xs text-slate-800 dark:text-slate-200 mt-0.5">
-                    AWS (EC2, RDS, S3, Lambda) • Docker • Nginx • Supervisor
+                    AWS (EC2, RDS, S3) • Docker • Nginx • GitHub Actions • Jest • Supertest • k6
                   </dd>
                 </div>
               </dl>

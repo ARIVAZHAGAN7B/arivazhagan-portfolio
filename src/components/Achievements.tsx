@@ -1,6 +1,6 @@
 import React from 'react';
 import { achievementsData } from '../data/portfolioData';
-import { Award, Code2, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { Award, Code2, ExternalLink, CheckCircle2, GitPullRequest } from 'lucide-react';
 
 export const Achievements: React.FC = () => {
   return (
@@ -13,17 +13,20 @@ export const Achievements: React.FC = () => {
             <span>05. Recognition</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Achievements & Certifications
+            Achievements & Open Source
           </h2>
           <p className="mt-2 text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-            Demonstrated algorithmic competency, verified data structures mastery, and AI foundations.
+            Competitive programming milestones and upstream open-source contributions.
           </p>
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className={`grid grid-cols-1 ${achievementsData.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-6`}>
           {achievementsData.map((item, idx) => {
             const isLeetCode = item.type === 'competitive-programming';
+            const isOpenSource = item.type === 'open-source';
+            const badgeLabel = isLeetCode ? 'Problem Solving' : isOpenSource ? 'Open Source' : 'Certification';
+            const footerLabel = isOpenSource ? 'Upstream Contributions' : 'Verified Profile';
             
             return (
               <div
@@ -43,7 +46,13 @@ export const Achievements: React.FC = () => {
                           ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/20' 
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                       }`}>
-                        {isLeetCode ? <Code2 className="w-4 h-4" /> : <Award className="w-4 h-4 text-emerald-500" />}
+                        {isLeetCode ? (
+                          <Code2 className="w-4 h-4" />
+                        ) : isOpenSource ? (
+                          <GitPullRequest className="w-4 h-4 text-emerald-500" />
+                        ) : (
+                          <Award className="w-4 h-4 text-emerald-500" />
+                        )}
                       </div>
                       <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         {item.organization}
@@ -55,7 +64,7 @@ export const Achievements: React.FC = () => {
                         ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300' 
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                     }`}>
-                      {isLeetCode ? 'Problem Solving' : 'Certification'}
+                      {badgeLabel}
                     </span>
                   </div>
 
@@ -74,7 +83,7 @@ export const Achievements: React.FC = () => {
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
                   <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Verified Credential</span>
+                    <span>{footerLabel}</span>
                   </span>
 
                   {item.credentialUrl && (

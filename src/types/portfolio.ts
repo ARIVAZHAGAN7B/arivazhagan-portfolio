@@ -7,6 +7,7 @@ export interface PersonalInfo {
   phone: string;
   github: string;
   linkedin: string;
+  leetcode?: string;
   portfolio: string;
   resumeDriveUrl: string;
   resumeDownloadUrl: string;
@@ -20,6 +21,11 @@ export interface MetricItem {
   detail: string;
 }
 
+export interface ExperienceHighlight {
+  title: string;
+  detail: string;
+}
+
 export interface ExperienceItem {
   company: string;
   role: string;
@@ -27,6 +33,7 @@ export interface ExperienceItem {
   employmentType: string;
   description: string;
   responsibilities: string[];
+  highlights?: ExperienceHighlight[];
   technologies: string[];
   companyUrl?: string;
 }
@@ -55,7 +62,7 @@ export interface SkillGroup {
 export interface AchievementItem {
   title: string;
   organization: string;
-  type: 'competitive-programming' | 'certification';
+  type: 'competitive-programming' | 'open-source' | 'certification';
   detail: string;
   credentialUrl?: string;
 }

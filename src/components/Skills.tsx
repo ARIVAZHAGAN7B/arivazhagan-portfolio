@@ -2,11 +2,10 @@ import React, { useState } from 'react';
 import { skillGroups } from '../data/portfolioData';
 import { 
   Code2, 
-  Layers, 
+  Server, 
+  Layout, 
   Database, 
   Cloud, 
-  Building2, 
-  Wrench, 
   Terminal
 } from 'lucide-react';
 
@@ -17,16 +16,14 @@ export const Skills: React.FC = () => {
     switch (category) {
       case 'Languages':
         return <Code2 className="w-4 h-4 text-emerald-500" />;
-      case 'FullStack':
-        return <Layers className="w-4 h-4 text-emerald-500" />;
-      case 'Database':
+      case 'Backend & Systems':
+        return <Server className="w-4 h-4 text-emerald-500" />;
+      case 'Frontend':
+        return <Layout className="w-4 h-4 text-emerald-500" />;
+      case 'Databases & Caching':
         return <Database className="w-4 h-4 text-emerald-500" />;
-      case 'Cloud & Devops':
+      case 'Cloud, DevOps & Testing':
         return <Cloud className="w-4 h-4 text-emerald-500" />;
-      case 'ERP Platforms':
-        return <Building2 className="w-4 h-4 text-emerald-500" />;
-      case 'Tools':
-        return <Wrench className="w-4 h-4 text-emerald-500" />;
       default:
         return <Terminal className="w-4 h-4 text-emerald-500" />;
     }
